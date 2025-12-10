@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:katpeper/core/constant/MyAppImages.dart';
+import 'package:katpeper/features/posts/model/posts_model.dart';
 
 class MyPostWidget extends StatelessWidget {
-  const MyPostWidget({super.key});
-
+  const MyPostWidget({required this.post, super.key});
+  final PostsModel post;
   @override
   Widget build(BuildContext context) {
+
     return Container(
       child: Row(
         children: [
@@ -14,7 +16,7 @@ class MyPostWidget extends StatelessWidget {
             flex: 1,
             child: Container(
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
-              child: Image.asset(MyAppImages.newsImage),
+              child: Image.asset(post.image),
             ),
           ),
           // *====* end Image *===*
@@ -28,7 +30,7 @@ class MyPostWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Text(
-                    "Europe",
+                    post.section,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
@@ -36,14 +38,18 @@ class MyPostWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "Ukraine's President Zelensky to BBC: Blood money being paid",
+                    post.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
 
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
 
-                  MyChannleWidgets(),
+                  // MyChannleWidgets(
+                  //   channalName: post.channleName,
+                  //   image: post.channleImage,
+                  //   createdAt: post.createdAt,
+                  // ),
                 ],
               ),
             ),
@@ -56,8 +62,15 @@ class MyPostWidget extends StatelessWidget {
 }
 
 class MyChannleWidgets extends StatelessWidget {
-  const MyChannleWidgets({super.key});
-
+  const MyChannleWidgets({
+    required this.channalName,
+    required this.image,
+    required this.createdAt,
+    super.key,
+  });
+  final String channalName;
+  final String image;
+  final String createdAt;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -66,18 +79,18 @@ class MyChannleWidgets extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(shape: BoxShape.circle),
 
-          child: Image.asset(MyAppImages.ellipse, height: 30),
+          child: Image.asset(image, height: 30),
         ),
         Container(width: 4),
         Text(
-          "BBC News",
+          channalName,
           style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
         ),
         Container(width: 8),
         Image.asset(MyAppImages.hour, height: 14),
         Container(width: 4),
         Text(
-          "14m ago",
+          createdAt,
           style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
         ),
       ],
